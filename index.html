@@ -260,131 +260,149 @@
 
       
     </section>
-<!-- 4. TIMELINE: WORK & EDUCATION -->
+<!-- 4. TIMELINE CAROUSEL: WORK & EDUCATION (11 CARDS) -->
     <section id="timeline">
       <h2>Career &amp; Education Timeline</h2>
       <p>
-        A chronological view of my professional progression and academic background across 
-        Canada and Brazil.
+        A quick chronological walkthrough combining my professional roles and academic milestones 
+        across Canada and Brazil.
       </p>
 
-      <div class="timeline-wrapper">
+      <!-- Carousel Controls Placeholder (Activated in CSS/JS step) -->
+      <div class="carousel-controls" aria-label="Timeline Navigation">
+        <button type="button" id="prev-timeline" aria-label="Previous milestone">&larr; Previous</button>
+        <span id="timeline-counter">1 / 11</span>
+        <button type="button" id="next-timeline" aria-label="Next milestone">Next &rarr;</button>
+      </div>
 
-        <!-- COLUMN 1: WORK EXPERIENCE -->
-        <div class="timeline-work">
-          <h3>Professional Experience</h3>
+      <div class="carousel-track" id="timeline-track">
 
-          <h4>Canada (London, ON)</h4>
+        <!-- MILESTONE 01 -->
+        <article class="timeline-card">
+          <p><strong>01 / 11 &bull; Certification (In Progress)</strong></p>
+          <h3>CompTIA A+ Certification</h3>
+          <p><em>Expected Early 2027 &bull; Canada</em></p>
+          <p>
+            Validating core hardware diagnostics, networking, Windows/Linux operating systems, 
+            mobile device support, and operational troubleshooting procedures.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>June 2026 – Present</strong> &bull; London, ON</p>
-            <h5>Lending Specialist &amp; Workplace Fire Warden — Fairstone Bank</h5>
-            <ul>
-              <li>Handle ~50 client interactions daily across phone and digital channels, managing ~$600,000/month in personal loan volume while maintaining strict CRM accuracy and financial compliance.</li>
-              <li>Serve as an active workplace Fire Warden, supporting building safety and emergency readiness protocols.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 02 -->
+        <article class="timeline-card">
+          <p><strong>02 / 11 &bull; Work (Canada)</strong></p>
+          <h3>Lending Specialist &amp; Workplace Fire Warden</h3>
+          <p><em>Fairstone Bank &bull; June 2026 – Present (London, ON)</em></p>
+          <p>
+            Handle ~50 daily client interactions across phone and digital channels (~$600K/month 
+            loan volume) with strict CRM accuracy and compliance, while serving as an active 
+            workplace Fire Warden.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>August 2024 – Present</strong> &bull; London, ON</p>
-            <h5>Front Desk &amp; Rock Climbing Instructor / Technical Athletic Assistant — Fanshawe College</h5>
-            <ul>
-              <li>Provide daily front-line technical and service support for 80+ students and staff—troubleshooting hardware, software, connectivity, payment terminals, and digital access card systems.</li>
-              <li>Progressed from student Recreation Assistant (tracking facility KPIs and operations) into a post-graduation Front Desk &amp; Rock Climbing Instructor role based on performance.</li>
-              <li><strong>Recognition:</strong> Awarded the <strong>2025 Student Leadership Award</strong> (selected among the top 7 of 150+ student employees). <em>Leadership references available upon request.</em></li>
-            </ul>
-          </article>
+        <!-- MILESTONE 03 -->
+        <article class="timeline-card">
+          <p><strong>03 / 11 &bull; Work (Canada)</strong></p>
+          <h3>Customer Service Representative</h3>
+          <p><em>Bill Gosling Outsourcing (Prosper) &bull; Feb 2026 – June 2026 (London, ON)</em></p>
+          <p>
+            Managed ~40 daily consultative client calls across enterprise CRM platforms, achieving 
+            a 70% conversion rate alongside 100% data accuracy and strict PII security compliance.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>August 2025 – August 2026</strong> &bull; London, ON</p>
-            <h5>Sales &amp; Operational Support (Part-Time) — Bath &amp; Body Works</h5>
-            <ul>
-              <li>Assisted 100+ customers daily in a fast-paced retail environment, managing POS transactions, stock replenishment, and floor organization.</li>
-              <li><strong>Recognition:</strong> Named <strong>Employee of the Month</strong> and recognized by name in a positive customer Google Review for service quality.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 04 -->
+        <article class="timeline-card">
+          <p><strong>04 / 11 &bull; Work (Canada)</strong></p>
+          <h3>Sales &amp; Operational Support (Part-Time)</h3>
+          <p><em>Bath &amp; Body Works &bull; Aug 2025 – Aug 2026 (London, ON)</em></p>
+          <p>
+            Assisted 100+ daily customers in a high-volume retail environment (POS, inventory, and 
+            floor ops). Named <strong>Employee of the Month</strong> and recognized by name in a 
+            positive customer Google Review.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>February 2026 – June 2026</strong> &bull; London, ON</p>
-            <h5>Customer Service Representative — Bill Gosling Outsourcing (Prosper)</h5>
-            <ul>
-              <li>Managed ~40 daily consultative client calls across enterprise CRM platforms, achieving a 70% conversion rate while maintaining 100% data accuracy and PII security compliance.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 05 -->
+        <article class="timeline-card">
+          <p><strong>05 / 11 &bull; Work (Canada)</strong></p>
+          <h3>Front Desk &amp; Rock Climbing Instructor / Technical Assistant</h3>
+          <p><em>Fanshawe College &bull; Aug 2024 – Present (London, ON)</em></p>
+          <p>
+            Support 80+ daily users across hardware, software, connectivity, and digital access 
+            systems. Earned the <strong>2025 Student Leadership Award</strong> (top 7 of 150+ staff) 
+            and progressed post-graduation to Front Desk &amp; Climbing Instructor.
+          </p>
+        </article>
 
-          <h4>Brazil (São Paulo, SP)</h4>
+        <!-- MILESTONE 06 -->
+        <article class="timeline-card">
+          <p><strong>06 / 11 &bull; Education (Canada)</strong></p>
+          <h3>Ontario College Diploma — Web Development &amp; Internet Applications</h3>
+          <p><em>Fanshawe College &bull; 2023 – 2025 (London, ON)</em></p>
+          <p>
+            Graduated in May 2025 with hands-on training in HTML5, CSS3, JavaScript, SQL, RESTful 
+            APIs, relational databases, and responsive web application architecture.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>April 2022 – December 2023</strong> &bull; São Paulo, Brazil</p>
-            <h5>Senior Customer Journey Analyst — Bradesco</h5>
-            <ul>
-              <li>Acted as the main stakeholder point of contact alongside a ~10-person project team overseeing credit card journeys across mobile banking apps, delivering 20+ UX, discovery, and SQL/Excel data-mining initiatives.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 07 -->
+        <article class="timeline-card">
+          <p><strong>07 / 11 &bull; Work (Brazil)</strong></p>
+          <h3>Senior Customer Journey Analyst</h3>
+          <p><em>Bradesco &bull; Apr 2022 – Dec 2023 (São Paulo, Brazil)</em></p>
+          <p>
+            Primary stakeholder point of contact alongside a ~10-person project team overseeing 
+            mobile credit card journeys—delivering 20+ UX, discovery, and SQL/Excel data-mining 
+            initiatives.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>February 2021 – April 2022</strong> &bull; São Paulo, Brazil</p>
-            <h5>IT Architecture Analyst — Itaú Unibanco</h5>
-            <ul>
-              <li>Led technical discovery, Proof of Concept (PoC) criteria, system architecture alignment, and UX flows for digital channels and sign-language (Libras) accessibility integrations.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 08 -->
+        <article class="timeline-card">
+          <p><strong>08 / 11 &bull; Work (Brazil)</strong></p>
+          <h3>IT Architecture Analyst</h3>
+          <p><em>Itaú Unibanco &bull; Feb 2021 – Apr 2022 (São Paulo, Brazil)</em></p>
+          <p>
+            Led technical discovery, Proof of Concept (PoC) criteria, system integration alignment, 
+            and UX flows for digital banking channels and sign-language (Libras) accessibility tools.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>November 2016 – February 2021</strong> &bull; São Paulo, Brazil</p>
-            <h5>Digital Strategy &amp; Customer Success Analyst — Santander Brasil</h5>
-            <ul>
-              <li>Progressed rapidly from Project Management Intern to Customer Success Analyst and Digital Strategy Analyst.</li>
-              <li>Built automated SQL (PL/SQL) and Excel (VBA) KPI reporting, governed real-time chat/video tools for 500+ digital managers, prioritized squad backlogs, and supervised overnight ATM production releases.</li>
-            </ul>
-          </article>
+        <!-- MILESTONE 09 -->
+        <article class="timeline-card">
+          <p><strong>09 / 11 &bull; Education (Brazil)</strong></p>
+          <h3>Post-Graduate Certificate — Digital Transformation</h3>
+          <p><em>Universidade Presbiteriana Mackenzie &bull; 2020 – 2021 (São Paulo, Brazil)</em></p>
+          <p>
+            Focused on digital product strategy, agile delivery models, customer experience design, 
+            and data-driven organizational transformation.
+          </p>
+        </article>
 
-          <article class="timeline-item">
-            <p><strong>February 2016 – November 2016</strong> &bull; São Paulo, Brazil</p>
-            <h5>Project Management Intern — Cinemark Brasil</h5>
-            <ul>
-              <li>Supported Microsoft Dynamics ERP financial workflows, coordinated ATM product launches with food-service and IT teams, and assisted in rolling out barcode scanners across 88 movie theatres.</li>
-            </ul>
-          </article>
-        </div>
+        <!-- MILESTONE 10 -->
+        <article class="timeline-card">
+          <p><strong>10 / 11 &bull; Work (Brazil)</strong></p>
+          <h3>Digital Strategy &amp; Customer Success Analyst</h3>
+          <p><em>Santander Brasil &bull; Nov 2016 – Feb 2021 (São Paulo, Brazil)</em></p>
+          <p>
+            Promoted rapidly from Intern to Senior Analyst by building automated SQL/Excel KPI 
+            reporting, governing live-chat tools for 500+ managers, prioritizing squad backlogs, 
+            and supervising overnight ATM releases.
+          </p>
+        </article>
 
-        <!-- COLUMN 2: EDUCATION & CERTIFICATIONS -->
-        <div class="timeline-education">
-          <h3>Education &amp; Certifications</h3>
-
-          <article class="timeline-item">
-            <p><strong>Expected Early 2027</strong> &bull; In Progress</p>
-            <h5>CompTIA A+ Certification</h5>
-            <p>Core hardware, networking, operating systems, mobile devices, and operational troubleshooting procedures.</p>
-          </article>
-
-          <article class="timeline-item">
-            <p><strong>2023 – 2025</strong> &bull; London, ON, Canada</p>
-            <h5>Ontario College Diploma — Web Development and Internet Applications</h5>
-            <p><em>Fanshawe College</em> &bull; Full-stack web standards (HTML5, CSS3, JavaScript, SQL, RESTful APIs), databases, and responsive application design.</p>
-          </article>
-
-          <article class="timeline-item">
-            <p><strong>2020 – 2021</strong> &bull; São Paulo, Brazil</p>
-            <h5>Post-Graduate Certificate — Digital Transformation</h5>
-            <p><em>Universidade Presbiteriana Mackenzie</em> &bull; Product strategy, agile delivery, customer experience, and digital business models.</p>
-          </article>
-
-          <article class="timeline-item">
-            <p><strong>2014 – 2018</strong> &bull; São Paulo, Brazil</p>
-            <h5>Bachelor of Information Systems</h5>
-            <p><em>Universidade Presbiteriana Mackenzie</em> &bull; Software engineering, relational databases, systems architecture, and IT project management.</p>
-          </article>
-
-          <article class="timeline-item">
-            <p><strong>Additional Certifications</strong></p>
-            <ul>
-              <li><strong>Scrum Certification</strong> (<em>Formação Total em Scrum</em>)</li>
-              <li><strong>UX Usability &amp; UX Writing</strong> (Alura / UX Training)</li>
-              <li><strong>English Proficiency:</strong> Fluent (IELTS 7.5)</li>
-            </ul>
-          </article>
-        </div>
+        <!-- MILESTONE 11 -->
+        <article class="timeline-card">
+          <p><strong>11 / 11 &bull; Early Career &amp; Bachelor’s (Brazil)</strong></p>
+          <h3>Bachelor of Information Systems &amp; Project Management Intern</h3>
+          <p><em>Mackenzie University (2014–2018) &bull; Cinemark Brasil (2016)</em></p>
+          <p>
+            Completed a Bachelor’s in Information Systems alongside early hands-on work in Microsoft 
+            Dynamics ERP and an 88-theatre scanner rollout at Cinemark. Certified in Scrum, UX, and 
+            English (IELTS 7.5).
+          </p>
+        </article>
 
       </div>
     </section>
