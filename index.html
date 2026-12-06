@@ -42,7 +42,8 @@
       <div class="hero-actions">
         <a href="#highlights" class="btn-primary">Explore Key Highlights</a>
         <a href="https://linkedin.com/in/leandro-sdc" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:leasena.costa@gmail.com">leasena.costa@gmail.com</a>
+        <a href="mailto:leasena.costa@gmail.com">Email Me</a>
+        <button type="button" class="copy-email-btn" data-email="leasena.costa@gmail.com">Copy Email</button>
       </div>
     </section>
 
@@ -58,6 +59,7 @@
         <button type="button" id="prev-slide" aria-label="Previous highlight">&larr; Prev</button>
         <span id="slide-counter">1 / 10</span>
         <button type="button" id="next-slide" aria-label="Next highlight">Next &rarr;</button>
+        <span class="carousel-hint">Tip: Use &larr; &rarr; keys or swipe</span>
       </div>
 
       <div class="carousel-track" id="highlights-track">
@@ -257,6 +259,7 @@
         <button type="button" id="prev-timeline" aria-label="Previous milestone">&larr; Prev</button>
         <span id="timeline-counter">1 / 11</span>
         <button type="button" id="next-timeline" aria-label="Next milestone">Next &rarr;</button>
+        <span class="carousel-hint">Tip: Use &larr; &rarr; keys or swipe</span>
       </div>
 
       <div class="carousel-track" id="timeline-track">
@@ -449,6 +452,7 @@
 
     <div class="contact-actions">
       <a href="mailto:leasena.costa@gmail.com">leasena.costa@gmail.com</a>
+      <button type="button" class="copy-email-btn" data-email="leasena.costa@gmail.com">Copy Email</button>
       <a href="tel:+14167313539">+1 (416) 731-3539</a>
       <a href="https://linkedin.com/in/leandro-sdc" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -456,10 +460,21 @@
     <p>&copy; 2026 Leandro Sena da Costa &bull; London, Ontario, Canada</p>
   </footer>
 
-  <!-- CAROUSEL & FADE-IN SCRIPT -->
+  <!-- BOTTOM BLUR SCROLL INDICATOR (DISAPPEARS ON SCROLL) -->
+  <div class="scroll-peek-overlay" id="scroll-peek">
+    <a href="#highlights" class="scroll-peek-pill">Scroll to explore highlights &darr;</a>
+  </div>
+
+  <!-- FLOATING BACK-TO-TOP BUTTON -->
+  <button type="button" id="back-to-top" aria-label="Back to top">&uarr; Top</button>
+
+  <!-- INTERACTIVITY SCRIPT -->
   <script>
-    // 1. Carousel Controls + Touch/Scroll Sync
-    function setupCarousel(trackId, prevBtnId, nextBtnId, counterId) {
+    // 1. Carousel Controls + Touch/Scroll Sync + Keyboard Navigation
+    const carousels = [];
+
+    function setupCarousel(sectionId, trackId, prevBtnId, nextBtnId, counterId) {
+      const section = document.getElementById(sectionId);
       const track = document.getElementById(trackId);
       const prevBtn = document.getElementById(prevBtnId);
       const nextBtn = document.getElementById(nextBtnId);
@@ -473,17 +488,19 @@
         counter.textContent = `${currentIndex + 1} / ${cards.length}`;
       }
 
-      prevBtn.addEventListener('click', () => {
+      function goPrev() {
         currentIndex = currentIndex > 0 ? currentIndex - 1 : cards.length - 1;
         updateCarousel();
-      });
+      }
 
-      nextBtn.addEventListener('click', () => {
+      function goNext() {
         currentIndex = currentIndex < cards.length - 1 ? currentIndex + 1 : 0;
         updateCarousel();
-      });
+      }
 
-      // Update counter when swiping manually on mobile
+      prevBtn.addEventListener('click', goPrev);
+      nextBtn.addEventListener('click', goNext);
+
       track.addEventListener('scroll', () => {
         const cardWidth = cards[0].offsetWidth + 16;
         const approxIndex = Math.round(track.scrollLeft / cardWidth);
@@ -492,22 +509,104 @@
           counter.textContent = `${currentIndex + 1} / ${cards.length}`;
         }
       }, { passive: true });
+
+      carousels.push({ section, goPrev, goNext });
     }
 
-    setupCarousel('highlights-track', 'prev-slide', 'next-slide', 'slide-counter');
-    setupCarousel('timeline-track', 'prev-timeline', 'next-timeline', 'timeline-counter');
+    setupCarousel('highlights', 'highlights-track', 'prev-slide', 'next-slide', 'slide-counter');
+    setupCarousel('timeline', 'timeline-track', 'prev-timeline', 'next-timeline', 'timeline-counter');
+
+    // Keyboard Left/Right Arrow Support for Active Carousel in Viewport
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const viewportCenter = window.innerHeight / 2;
+
+      for (const item of carousels) {
+        const rect = item.section.getBoundingClientRect();
+        if (rect.top <= viewportCenter && rect.bottom >= viewportCenter) {
+          if (e.key === 'ArrowLeft') item.goPrev();
+          if (e.key === 'ArrowRight') item.goNext();
+          break;
+        }
+      }
+    });
 
     // 2. Fade-In on Scroll
-    const observer = new IntersectionObserver((entries) => {
+    const fadeObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     document.querySelectorAll('.fade-section').forEach((section) => {
-      observer.observe(section);
+      fadeObserver.observe(section);
+    });
+
+    // 3. ScrollSpy (Highlight Active Nav Link) + Bottom Blur Dismissal + Back-to-Top
+    const navLinks = document.querySelectorAll('nav ul a');
+    const trackedSections = Array.from(navLinks).map((link) => {
+      const id = link.getAttribute('href').replace('#', '');
+      return { link, element: document.getElementById(id) };
+    }).filter((item) => item.element);
+
+    const scrollPeek = document.getElementById('scroll-peek');
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    function handleScroll() {
+      const scrollY = window.scrollY;
+
+      // Hide bottom blur indicator once user scrolls
+      if (scrollY > 50) {
+        scrollPeek.classList.add('hidden');
+      } else {
+        scrollPeek.classList.remove('hidden');
+      }
+
+      // Show Back-to-Top button after scrolling down
+      if (scrollY > 450) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+
+      // ScrollSpy active section highlight
+      const triggerLine = scrollY + 180;
+      let currentId = '';
+      for (const item of trackedSections) {
+        if (item.element.offsetTop <= triggerLine) {
+          currentId = item.element.id;
+        }
+      }
+
+      navLinks.forEach((link) => {
+        const hrefId = link.getAttribute('href').replace('#', '');
+        link.classList.toggle('active', hrefId === currentId);
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 4. One-Click Copy Email Buttons
+    document.querySelectorAll('.copy-email-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const email = btn.getAttribute('data-email');
+        navigator.clipboard.writeText(email).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = 'Copied! ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+      });
     });
   </script>
 
