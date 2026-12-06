@@ -24,7 +24,7 @@
 
   <main>
     <!-- 1. HERO SECTION COM SUA FOTO À DIREITA -->
-    <section id="hero" class="fade-section">
+    <section id="hero">
       <div class="hero-grid">
         <div class="hero-content">
           <p class="eyebrow">London, ON, Canada &bull; Legally Eligible to Work in Canada</p>
@@ -40,8 +40,7 @@
           <div class="hero-actions">
             <a href="#highlights" class="btn-primary">Explore Key Highlights</a>
             <a href="https://linkedin.com/in/leandro-sdc" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="mailto:leasena.costa@gmail.com">Email Me</a>
-            <button type="button" class="copy-email-btn" data-email="leasena.costa@gmail.com">Copy Email</button>
+            <a href="mailto:leasena.costa@gmail.com">leasena.costa@gmail.com</a>
           </div>
         </div>
 
@@ -51,20 +50,14 @@
       </div>
     </section>
 
-    <!-- 2. KEY HIGHLIGHTS & CASE STUDIES (CAROUSEL) -->
-    <section id="highlights" class="fade-section">
+    <!-- 2. KEY HIGHLIGHTS & CASE STUDIES -->
+    <section id="highlights">
       <h2>Key Highlights &amp; Case Studies</h2>
       <p class="section-subtitle">
-        10 milestones across front-line technical support, data-driven product discovery, production releases, and university maker builds.
+        10 milestones across front-line technical support, data-driven product discovery, production releases, and maker builds. <span>(Scroll horizontally &rarr;)</span>
       </p>
 
-      <div class="carousel-controls">
-        <button type="button" id="highlights-prev">&larr; Prev</button>
-        <span id="highlights-counter">1 / 10</span>
-        <button type="button" id="highlights-next">Next &rarr;</button>
-      </div>
-
-      <div class="carousel-track" id="highlights-track">
+      <div class="carousel-track">
         <article class="highlight-card">
           <p class="card-tag">01 / 10 &bull; Front-Line IT &amp; Operations (Canada)</p>
           <h3>Daily Technical Support &amp; 2025 Student Leadership Award</h3>
@@ -157,20 +150,14 @@
       </div>
     </section>
 
-    <!-- 3. EXPERIENCE TIMELINE (CAROUSEL) -->
-    <section id="experience" class="fade-section">
+    <!-- 3. EXPERIENCE & EDUCATION -->
+    <section id="experience">
       <h2>Experience &amp; Education</h2>
       <p class="section-subtitle">
-        Combining hands-on Canadian technical &amp; client support with 7+ years of enterprise systems and financial analysis.
+        Combining hands-on Canadian technical &amp; client support with 7+ years of enterprise systems and financial analysis. <span>(Scroll horizontally &rarr;)</span>
       </p>
 
-      <div class="carousel-controls">
-        <button type="button" id="experience-prev">&larr; Prev</button>
-        <span id="experience-counter">1 / 7</span>
-        <button type="button" id="experience-next">Next &rarr;</button>
-      </div>
-
-      <div class="carousel-track" id="experience-track">
+      <div class="carousel-track">
         <article class="timeline-card">
           <p class="card-tag">Current &bull; London, ON</p>
           <h3>Lending Specialist &amp; Fire Warden</h3>
@@ -237,7 +224,7 @@
     </section>
 
     <!-- 4. HANDS-ON LAB -->
-    <section id="hands-on" class="fade-section">
+    <section id="hands-on">
       <h2>Hands-On Lab &amp; Technical Stack</h2>
       <p class="section-subtitle">
         Practical troubleshooting, data analysis, and custom hardware/software builds outside daily work.
@@ -280,7 +267,7 @@
     </section>
 
     <!-- 5. CURIOSITIES & BEYOND WORK -->
-    <section id="curiosities" class="fade-section">
+    <section id="curiosities">
       <h2>Beyond the Resume</h2>
       <p class="section-subtitle">
         A few personal projects and interests that keep me curious and sharp.
@@ -312,16 +299,13 @@
     </p>
     <div class="contact-actions">
       <a href="mailto:leasena.costa@gmail.com">leasena.costa@gmail.com</a>
-      <button type="button" class="copy-email-btn" data-email="leasena.costa@gmail.com">Copy Email</button>
       <a href="https://linkedin.com/in/leandro-sdc" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/leandrosdc" target="_blank" rel="noopener">GitHub</a>
     </div>
     <p>&copy; 2026 Leandro Sena da Costa &bull; London, ON, Canada</p>
   </footer>
 
-  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO -->
-  <button type="button" id="back-to-top" aria-label="Back to top">&uarr; Top</button>
+  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO (PURO HTML/CSS) -->
+  <a href="#hero" id="back-to-top" aria-label="Back to top">&uarr; Top</a>
 
-  <script src="script.js"></script>
 </body>
 </html>
