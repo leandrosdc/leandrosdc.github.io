@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
   <title>Leandro Sena da Costa | IT Support, Customer Support &amp; Systems Analyst</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -66,14 +66,13 @@
         production releases, and university maker projects.
       </p>
 
-      <!-- Carousel Controls Placeholder (Activated in CSS/JS step) -->
       <div class="carousel-controls" aria-label="Highlights Navigation">
         <button type="button" id="prev-slide" aria-label="Previous highlight">&larr; Previous</button>
         <span id="slide-counter">1 / 10</span>
         <button type="button" id="next-slide" aria-label="Next highlight">Next &rarr;</button>
       </div>
 
-      <div class="carousel-track">
+      <div class="carousel-track" id="highlights-track">
 
         <!-- CARD 01 -->
         <article class="highlight-card">
@@ -204,7 +203,13 @@
             via Twitter commands or 30-minute temperature checks, plus a full-stack PHP/SQL Twitter clone (9.9/10).
           </p>
         </article>
-<!-- 3. HANDS-ON HARDWARE, OS & LAB EXPERIENCE -->
+
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- 3. HANDS-ON HARDWARE, OS & LAB EXPERIENCE -->
     <section id="hands-on">
       <h2>Hands-On Hardware, OS &amp; Home Lab</h2>
       <p>
@@ -214,7 +219,7 @@
 
       <div class="hands-on-grid">
 
-        <!-- BLOCK 1: DEVICE REFURBISHING -->
+        <!-- BLOCK 1 -->
         <article class="hands-on-card">
           <h3>Component-Level Diagnostics &amp; Device Refurbishing</h3>
           <p>
@@ -228,7 +233,7 @@
           </ul>
         </article>
 
-        <!-- BLOCK 2: LINUX REVIVAL & OS DEPLOYMENT -->
+        <!-- BLOCK 2 -->
         <article class="hands-on-card">
           <h3>Legacy Mac Revival, Linux &amp; OS Deployment</h3>
           <p>
@@ -242,7 +247,7 @@
           </ul>
         </article>
 
-        <!-- BLOCK 3: CUSTOM PC BUILDS & VIRTUALIZATION -->
+        <!-- BLOCK 3 -->
         <article class="hands-on-card">
           <h3>Custom PC Building, Hackintosh &amp; Virtualization</h3>
           <p>
@@ -257,11 +262,10 @@
 
       </div>
     </section>
-      </div>
 
-      
-    </section>
-<!-- 4. TIMELINE CAROUSEL: WORK & EDUCATION (11 CARDS) -->
+    <hr>
+
+    <!-- 4. TIMELINE CAROUSEL: WORK & EDUCATION (11 CARDS) -->
     <section id="timeline">
       <h2>Career &amp; Education Timeline</h2>
       <p>
@@ -269,7 +273,6 @@
         across Canada and Brazil.
       </p>
 
-      <!-- Carousel Controls Placeholder (Activated in CSS/JS step) -->
       <div class="carousel-controls" aria-label="Timeline Navigation">
         <button type="button" id="prev-timeline" aria-label="Previous milestone">&larr; Previous</button>
         <span id="timeline-counter">1 / 11</span>
@@ -408,8 +411,7 @@
       </div>
     </section>
 
-    
-<hr>
+    <hr>
 
     <!-- 5. CURIOSITIES / OFF THE CLOCK -->
     <section id="curiosities">
@@ -459,8 +461,6 @@
 
   </main>
 
-  <hr>
-
   <!-- 6. CONTACT / FOOTER -->
   <footer id="contact">
     <h2>Let’s Connect</h2>
@@ -479,12 +479,36 @@
     <p>&copy; 2026 Leandro Sena da Costa &bull; London, Ontario, Canada</p>
   </footer>
 
+  <!-- CAROUSEL CONTROLS SCRIPT -->
+  <script>
+    function setupCarousel(trackId, prevBtnId, nextBtnId, counterId) {
+      const track = document.getElementById(trackId);
+      const prevBtn = document.getElementById(prevBtnId);
+      const nextBtn = document.getElementById(nextBtnId);
+      const counter = document.getElementById(counterId);
+      const cards = track.querySelectorAll('article');
+      let currentIndex = 0;
+
+      function updateCarousel() {
+        const cardWidth = cards[0].offsetWidth + 20;
+        track.scrollLeft = currentIndex * cardWidth;
+        counter.textContent = `${currentIndex + 1} / ${cards.length}`;
+      }
+
+      prevBtn.addEventListener('click', () => {
+        currentIndex = currentIndex > 0 ? currentIndex - 1 : cards.length - 1;
+        updateCarousel();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentIndex = currentIndex < cards.length - 1 ? currentIndex + 1 : 0;
+        updateCarousel();
+      });
+    }
+
+    setupCarousel('highlights-track', 'prev-slide', 'next-slide', 'slide-counter');
+    setupCarousel('timeline-track', 'prev-timeline', 'next-timeline', 'timeline-counter');
+  </script>
 
 </body>
 </html>
-
-
-
-
-
-
