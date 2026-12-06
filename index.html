@@ -5,6 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leandro Sena da Costa | IT Support, Customer Support &amp; Systems Analyst</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Controles clicáveis dos carrosséis e grid de 4 curiosidades */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .carousel-controls button {
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      color: #1c1917;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-controls button:hover {
+      border-color: #ea580c;
+      color: #ea580c;
+      background-color: #fffaf7;
+    }
+
+    .carousel-controls span {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #57534e;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .curiosities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -34,8 +76,8 @@
             I bridge complex technical systems and everyday users. Holding a Bachelor’s in
             Information Systems, a Post-Graduate Certificate in Digital Transformation, and a
             Web Development diploma from Fanshawe College, I combine award-winning Canadian
-            front-line customer service and technical support with 7+ years in systems analysis,
-            data troubleshooting, and cross-functional project delivery.
+            front-line customer service and hands-on troubleshooting with 7+ years in systems analysis,
+            data investigation, and cross-functional project delivery.
           </p>
           <div class="hero-actions">
             <a href="#highlights" class="btn-primary">Explore Key Highlights</a>
@@ -54,16 +96,22 @@
     <section id="highlights">
       <h2>Key Highlights &amp; Case Studies</h2>
       <p class="section-subtitle">
-        10 milestones across front-line technical support, data-driven product discovery, production releases, and maker builds. <span>(Scroll horizontally &rarr;)</span>
+        10 milestones across front-line support, data-driven product discovery, enterprise integrations, and technical builds.
       </p>
 
-      <div class="carousel-track">
+      <div class="carousel-controls">
+        <button type="button" id="highlights-prev">&larr; Prev</button>
+        <span id="highlights-counter">1 / 10</span>
+        <button type="button" id="highlights-next">Next &rarr;</button>
+      </div>
+
+      <div class="carousel-track" id="highlights-track">
         <article class="highlight-card">
-          <p class="card-tag">01 / 10 &bull; Front-Line IT &amp; Operations (Canada)</p>
-          <h3>Daily Technical Support &amp; 2025 Student Leadership Award</h3>
+          <p class="card-tag">01 / 10 &bull; Front-Line Service &amp; Tech Support Plus (Canada)</p>
+          <h3>80+ Daily Users &amp; 2025 Student Leadership Award</h3>
           <p class="card-meta">Fanshawe College &bull; London, ON (2024 – Present)</p>
           <p>
-            Front-line technical and service contact for 80+ students and staff daily—resolving hardware, software, connectivity, payment terminal, and digital access issues. Earned the <strong>2025 Student Leadership Award</strong> (top 7 of 150+ student staff) and transitioned into an operations-focused Technical Athletic Assistant role.
+            Front-desk and operations contact for 80+ students and staff daily—going beyond core customer service to troubleshoot golf simulators, payment terminals, student access cards, and everyday IT issues. Earned the <strong>2025 Student Leadership Award</strong> (top 7 of 150+ student staff).
           </p>
         </article>
 
@@ -78,10 +126,10 @@
 
         <article class="highlight-card">
           <p class="card-tag">03 / 10 &bull; Regulated Lending &amp; CRM Accuracy</p>
-          <h3>High-Volume Lending Support &amp; Workplace Fire Warden</h3>
+          <h3>High-Volume Lending Support &amp; Workplace Safety Support</h3>
           <p class="card-meta">Fairstone Bank &bull; Lending Specialist (Jun 2026 – Present)</p>
           <p>
-            Manage ~50 daily client interactions across phone and digital channels (~$600K/month loan volume), verifying financial documents, maintaining accurate CRM setups under Canadian compliance standards, and serving as certified workplace Fire Warden.
+            Manage ~50 daily client interactions across phone and digital channels (~$200K/month loan volume), verifying financial documents, maintaining accurate CRM setups under Canadian compliance standards, and supporting workplace fire and emergency safety procedures.
           </p>
         </article>
 
@@ -131,20 +179,20 @@
         </article>
 
         <article class="highlight-card">
-          <p class="card-tag">09 / 10 &bull; IoT &amp; Hardware/Software Integration</p>
-          <h3>Arduino + Node.js Remote PC Cooling System</h3>
-          <p class="card-meta">Personal Maker Project</p>
+          <p class="card-tag">09 / 10 &bull; IoT Architecture &amp; API Automation</p>
+          <h3>Hardware-to-Cloud Telemetry Pipeline (Arduino + Node.js)</h3>
+          <p class="card-meta">Systems Architecture Build</p>
           <p>
-            Built an automated thermal monitoring and fan-control rig using Arduino, temperature sensors, Node.js, and Twitter API triggers to monitor PC heat every 30 minutes and activate cooling remotely.
+            Engineered a serial-to-API bridge connecting an Arduino thermal sensor and PWM relay circuit to a Node.js backend, automating 30-minute telemetry polling, threshold-based hardware triggers, and remote webhook commands.
           </p>
         </article>
 
         <article class="highlight-card">
-          <p class="card-tag">10 / 10 &bull; Game Engine &amp; Interactive Design</p>
-          <h3>Bachelor’s Capstone Game Built in Unity</h3>
+          <p class="card-tag">10 / 10 &bull; Simulation &amp; Genetic Algorithm Logic</p>
+          <h3>Autonomous Track Navigation Model in Unity (C#)</h3>
           <p class="card-meta">Universidade Presbiteriana Mackenzie &bull; B.Sc. Information Systems</p>
           <p>
-            Designed and developed an interactive game prototype in Unity for my Information Systems capstone, applying C# scripting, physics, and user-tested level progression.
+            Co-developed a multi-agent simulation in Unity using C# where 20 autonomous vehicles evolved across generations via fitness scoring and collision penalties—progressing from random steering to optimal lap completion.
           </p>
         </article>
       </div>
@@ -154,25 +202,31 @@
     <section id="experience">
       <h2>Experience &amp; Education</h2>
       <p class="section-subtitle">
-        Combining hands-on Canadian technical &amp; client support with 7+ years of enterprise systems and financial analysis. <span>(Scroll horizontally &rarr;)</span>
+        Combining hands-on Canadian client &amp; operational support with 7+ years of enterprise systems and financial analysis.
       </p>
 
-      <div class="carousel-track">
+      <div class="carousel-controls">
+        <button type="button" id="experience-prev">&larr; Prev</button>
+        <span id="experience-counter">1 / 7</span>
+        <button type="button" id="experience-next">Next &rarr;</button>
+      </div>
+
+      <div class="carousel-track" id="experience-track">
         <article class="timeline-card">
           <p class="card-tag">Current &bull; London, ON</p>
-          <h3>Lending Specialist &amp; Fire Warden</h3>
+          <h3>Lending Specialist</h3>
           <p class="card-meta">Fairstone Bank &bull; Jun 2026 – Present</p>
           <p>
-            Support ~50 clients daily via phone and digital channels, managing ~$600K/month in loan volume, verifying financial documentation, maintaining CRM accuracy, and serving as certified Fire Warden.
+            Support ~50 clients daily via phone and digital channels, managing ~$200K/month in loan volume, verifying financial documentation, maintaining CRM accuracy, and supporting workplace emergency safety procedures.
           </p>
         </article>
 
         <article class="timeline-card">
           <p class="card-tag">Current &bull; London, ON</p>
-          <h3>Technical Athletic Assistant &amp; Customer Service Rep</h3>
+          <h3>Customer Service Representative &amp; Athletic Assistant</h3>
           <p class="card-meta">Fanshawe College &bull; Aug 2024 – Present</p>
           <p>
-            Front-line hardware, software, connectivity, payment terminal, and digital access card support for 80+ daily users. Recipient of the 2025 Student Leadership Award.
+            Front-desk support, facility operations, and rock wall instruction for 80+ daily users—plus hands-on troubleshooting for golf simulators, payment terminals, and student access systems. Recipient of the 2025 Student Leadership Award.
           </p>
         </article>
 
@@ -227,18 +281,18 @@
     <section id="hands-on">
       <h2>Hands-On Lab &amp; Technical Stack</h2>
       <p class="section-subtitle">
-        Practical troubleshooting, data analysis, and custom hardware/software builds outside daily work.
+        Practical troubleshooting, hardware refurbishment, data analysis, and software builds.
       </p>
 
       <div class="hands-on-grid">
         <article class="hands-on-card">
-          <h3>IT Support &amp; Hardware</h3>
-          <p>End-user troubleshooting and custom system assembly.</p>
+          <h3>Hardware Repair, Refurbishment &amp; Resale</h3>
+          <p>10+ years buying, diagnosing, restoring, and reselling used electronics.</p>
           <ul>
-            <li>Windows 10/11, macOS &amp; Custom Hackintosh Builds</li>
-            <li>Workstation, Peripheral &amp; Network Connectivity Diagnostics</li>
-            <li>POS Terminals, Smart Access Cards &amp; Simulator Maintenance</li>
-            <li>SOP &amp; Knowledge Base Documentation</li>
+            <li>PC Assembly, Thermal Paste, RAM/SSD &amp; Screen Replacements</li>
+            <li>Reviving Older iMacs/MacBooks with Linux &amp; Custom Hackintosh Builds</li>
+            <li>Console Diagnostics, Cleaning &amp; Restoration (PS3, PS4, Xbox 360)</li>
+            <li>POS Terminals, Golf Simulators &amp; Smart Access Troubleshooting</li>
           </ul>
         </article>
 
@@ -254,37 +308,51 @@
         </article>
 
         <article class="hands-on-card">
-          <h3>Web, APIs &amp; Maker Builds</h3>
-          <p>Connecting software interfaces with physical devices.</p>
+          <h3>Web, APIs &amp; Documentation</h3>
+          <p>Connecting software interfaces with clear operational workflows.</p>
           <ul>
             <li>HTML5, CSS3, JavaScript &amp; Node.js</li>
             <li>RESTful APIs &amp; Webhook Integrations</li>
-            <li>Arduino Microcontrollers &amp; Sensor Automation</li>
-            <li>Unity Game Engine (C# Scripting)</li>
+            <li>Arduino Microcontrollers &amp; C# Scripting</li>
+            <li>SOPs, Knowledge Base Articles &amp; User Guides</li>
           </ul>
         </article>
       </div>
     </section>
 
-    <!-- 5. CURIOSITIES & BEYOND WORK -->
+    <!-- 5. BEYOND THE RESUME (100% PERSONAL) -->
     <section id="curiosities">
       <h2>Beyond the Resume</h2>
       <p class="section-subtitle">
-        A few personal projects and interests that keep me curious and sharp.
+        A quick look at who I am outside of work—what keeps me energized, curious, and grounded.
       </p>
 
       <div class="curiosities-grid">
         <article class="curiosity-card">
-          <h3>Twitter-Controlled Arduino PC Cooler</h3>
+          <h3>Sports Addict (and an Acrophobic Climbing Instructor)</h3>
           <p>
-            When I used to remote-play games from away, my desktop at home ran hot. I wired an Arduino fan rig with a temperature sensor and a Node.js script that tweeted temperature readings every 30 minutes, auto-triggered cooling above a threshold, and responded to “Ligar” / “Desligar” tweets.
+            Sports are a huge part of my routine: I play volleyball three times a week, hit the gym every day, and won several swimming championships growing up. I even gave Muay Thai a shot—I love watching MMA, though I quickly learned fighting isn’t for me. The funniest twist? I’m a solid rock climbing instructor at Fanshawe, yet a terrible climber myself because I’m afraid of heights.
           </p>
         </article>
 
         <article class="curiosity-card">
-          <h3>Hackintosh &amp; Gaming Enthusiast</h3>
+          <h3>20+ Years Playing Acoustic Guitar</h3>
           <p>
-            From configuring custom bootloaders and kexts to get macOS running smoothly on PC hardware to building a Unity game for my university capstone, I genuinely enjoy understanding how systems behave under the hood.
+            I’ve been playing acoustic guitar for over two decades—jumping effortlessly between thrash metal and acoustic pop-rock. When I first arrived in London, I actually spent three summer months making a living part-time playing in local parks and small venues around the city.
+          </p>
+        </article>
+
+        <article class="curiosity-card">
+          <h3>Soulslike Fan &amp; “Short-Term” Console Collector</h3>
+          <p>
+            I’m a big gaming enthusiast, and <em>Soulslike</em> is hands-down my favorite genre. I also consider myself a “short-term collector” of consoles and games: I enjoy hunting down used gear, fixing it up, playing through a few titles, and passing it along to the next player.
+          </p>
+        </article>
+
+        <article class="curiosity-card">
+          <h3>Home Cook &amp; Good Food Enthusiast</h3>
+          <p>
+            I’m a pretty good cook and genuinely enjoy preparing my own meals from scratch every day—though I’ll never turn down an excuse to check out a great local restaurant.
           </p>
         </article>
       </div>
@@ -299,13 +367,51 @@
     </p>
     <div class="contact-actions">
       <a href="mailto:leasena.costa@gmail.com">leasena.costa@gmail.com</a>
+      <a href="tel:+14167313539">+1 (416) 731-3539</a>
       <a href="https://linkedin.com/in/leandro-sdc" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <p>&copy; 2026 Leandro Sena da Costa &bull; London, ON, Canada</p>
   </footer>
 
-  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO (PURO HTML/CSS) -->
+  <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO -->
   <a href="#hero" id="back-to-top" aria-label="Back to top">&uarr; Top</a>
+
+  <!-- SCRIPT LEVE EMBUTIDO PARA OS BOTÕES PREV / NEXT DOS CARROSSÉIS -->
+  <script>
+    function setupCarousel(trackId, prevId, nextId, counterId) {
+      const track = document.getElementById(trackId);
+      const prevBtn = document.getElementById(prevId);
+      const nextBtn = document.getElementById(nextId);
+      const counter = document.getElementById(counterId);
+
+      if (!track || !prevBtn || !nextBtn || !counter) return;
+
+      const cards = track.children;
+      const total = cards.length;
+
+      function updateCounter() {
+        const cardWidth = cards[0].offsetWidth + 16;
+        const index = Math.min(total, Math.max(1, Math.round(track.scrollLeft / cardWidth) + 1));
+        counter.textContent = index + ' / ' + total;
+      }
+
+      prevBtn.addEventListener('click', function () {
+        const cardWidth = cards[0].offsetWidth + 16;
+        track.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', function () {
+        const cardWidth = cards[0].offsetWidth + 16;
+        track.scrollBy({ left: cardWidth, behavior: 'smooth' });
+      });
+
+      track.addEventListener('scroll', updateCounter);
+      updateCounter();
+    }
+
+    setupCarousel('highlights-track', 'highlights-prev', 'highlights-next', 'highlights-counter');
+    setupCarousel('experience-track', 'experience-prev', 'experience-next', 'experience-counter');
+  </script>
 
 </body>
 </html>
