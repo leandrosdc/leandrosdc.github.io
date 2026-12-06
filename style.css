@@ -41,18 +41,6 @@ main {
   flex: 1;
 }
 
-/* FADE-IN SCROLL ANIMATION */
-.fade-section {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-}
-
-.fade-section.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* HEADER & NAVIGATION */
 header {
   background-color: rgba(255, 255, 255, 0.96);
@@ -104,8 +92,7 @@ nav ul a {
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-nav ul a:hover,
-nav ul a.active {
+nav ul a:hover {
   color: var(--accent-orange);
   border-bottom-color: var(--accent-orange);
 }
@@ -151,8 +138,14 @@ h3 {
 .section-subtitle {
   color: var(--text-secondary);
   font-size: 0.88rem;
-  max-width: 680px;
+  max-width: 720px;
   margin-bottom: 16px;
+}
+
+.section-subtitle span {
+  color: var(--accent-orange);
+  font-weight: 500;
+  font-size: 0.82rem;
 }
 
 /* 1. HERO SECTION & PHOTO */
@@ -211,9 +204,7 @@ h3 {
   align-items: center;
 }
 
-.hero-actions a,
-.hero-actions button,
-.copy-email-btn {
+.hero-actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -226,7 +217,6 @@ h3 {
   font-weight: 500;
   color: var(--text-primary);
   background-color: #ffffff;
-  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -240,88 +230,58 @@ h3 {
   opacity: 0.92;
 }
 
-.hero-actions a:not(.btn-primary):hover,
-.hero-actions button:hover {
+.hero-actions a:not(.btn-primary):hover {
   border-color: var(--accent-orange);
   color: var(--accent-orange);
   background-color: var(--bg-soft);
 }
 
-.copy-email-btn.copied {
-  border-color: var(--accent-orange) !important;
-  background-color: var(--bg-soft) !important;
-  color: var(--accent-orange) !important;
-  font-weight: 600;
-}
-
-/* CAROUSEL CONTROLS & TRACK */
-.carousel-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.carousel-controls button {
-  background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-  padding: 6px 13px;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.carousel-controls button:hover {
-  border-color: var(--accent-orange);
-  color: var(--accent-orange);
-  background-color: var(--bg-soft);
-}
-
-.carousel-controls span {
-  font-size: 0.83rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  min-width: 50px;
-  text-align: center;
-}
-
+/* CAROUSEL TRACK (PURE CSS HORIZONTAL SCROLL) */
 .carousel-track {
   display: flex;
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
 }
 
 .carousel-track::-webkit-scrollbar {
-  height: 5px;
+  height: 7px;
+}
+
+.carousel-track::-webkit-scrollbar-track {
+  background: #f5f5f4;
+  border-radius: 999px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb {
-  background-color: #fdba74;
+  background-color: #fb923c;
   border-radius: 999px;
 }
 
 .highlight-card,
 .timeline-card {
-  flex: 0 0 100%;
+  flex: 0 0 88%;
   scroll-snap-align: start;
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--accent-orange);
   border-radius: 8px;
   padding: 18px 20px;
   background-color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.highlight-card:hover,
+.timeline-card:hover {
+  border-color: var(--border-light);
+  background-color: var(--bg-soft);
 }
 
 @media (min-width: 768px) {
   .highlight-card,
   .timeline-card {
-    flex: 0 0 calc(50% - 8px);
+    flex: 0 0 calc(48% - 8px);
   }
 }
 
@@ -436,8 +396,7 @@ footer#contact > p:first-of-type {
   margin-bottom: 20px;
 }
 
-.contact-actions a,
-.contact-actions button {
+.contact-actions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -450,7 +409,6 @@ footer#contact > p:first-of-type {
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 500;
-  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -459,16 +417,9 @@ footer#contact > p:first-of-type {
   border-color: transparent;
 }
 
-.contact-actions a:hover,
-.contact-actions button:hover {
+.contact-actions a:hover {
   border-color: var(--accent-orange);
   color: #fdba74;
-}
-
-.contact-actions .copy-email-btn.copied {
-  background-color: #292524 !important;
-  border-color: var(--accent-orange) !important;
-  color: #fdba74 !important;
 }
 
 footer#contact > p:last-child {
@@ -478,7 +429,7 @@ footer#contact > p:last-child {
   padding-top: 14px;
 }
 
-/* BACK TO TOP FLOATING BUTTON */
+/* BACK TO TOP FLOATING LINK */
 #back-to-top {
   position: fixed;
   right: 18px;
@@ -488,24 +439,12 @@ footer#contact > p:last-child {
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   padding: 7px 14px;
-  font-family: inherit;
+  text-decoration: none;
   font-size: 0.78rem;
   font-weight: 600;
-  cursor: pointer;
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(6px);
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
   z-index: 25;
-}
-
-#back-to-top.visible {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translateY(0);
 }
 
 #back-to-top:hover {
@@ -573,9 +512,7 @@ footer#contact > p:last-child {
   }
 
   .hero-actions a,
-  .hero-actions button,
-  .contact-actions a,
-  .contact-actions button {
+  .contact-actions a {
     width: 100%;
   }
 
