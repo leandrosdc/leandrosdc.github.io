@@ -29,16 +29,16 @@ body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  line-height: 1.55;
-  font-size: 15px;
+  line-height: 1.5;
+  font-size: 14.5px;
   overflow-x: hidden;
 }
 
 /* FADE-IN SCROLL ANIMATION */
 .fade-section {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
 }
 
 .fade-section.is-visible {
@@ -59,7 +59,7 @@ header {
 nav {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 11px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -68,7 +68,7 @@ nav {
 
 nav > a {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--text-primary);
   text-decoration: none;
   letter-spacing: -0.02em;
@@ -90,7 +90,7 @@ nav ul {
 nav ul a {
   text-decoration: none;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   padding-bottom: 2px;
   border-bottom: 2px solid transparent;
@@ -103,58 +103,54 @@ nav ul a.active {
   border-bottom-color: var(--accent-orange);
 }
 
-/* COMPACT SECTIONS LAYOUT (NEXT SECTION PEEKS THROUGH ON DESKTOP) */
+/* COMPACT DESKTOP SECTIONS SO NEXT SECTION PEEKS ABOVE THE FOLD */
 section {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: 34px 20px;
   border-bottom: 1px solid #f5f5f4;
 }
 
 section#hero {
-  min-height: 76vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 36px;
-  padding-bottom: 44px;
+  padding-top: 32px;
+  padding-bottom: 28px;
 }
 
 h1 {
-  font-size: 2.3rem;
+  font-size: 2.15rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.03em;
   line-height: 1.15;
-  margin: 8px 0 6px;
+  margin: 6px 0 4px;
 }
 
 h2 {
-  font-size: 1.45rem;
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.02em;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 h3 {
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.35;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .section-subtitle {
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   max-width: 680px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 /* 1. HERO SECTION */
 #hero .eyebrow {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--accent-red);
   text-transform: uppercase;
@@ -162,17 +158,17 @@ h3 {
 }
 
 #hero h2 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 500;
   color: var(--accent-orange);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 #hero .hero-bio {
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  max-width: 700px;
-  margin-bottom: 24px;
+  font-size: 0.92rem;
+  max-width: 720px;
+  margin-bottom: 18px;
 }
 
 .hero-actions {
@@ -183,16 +179,17 @@ h3 {
 }
 
 .hero-actions a,
-.hero-actions button {
+.hero-actions button,
+.copy-email-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 16px;
+  padding: 8px 16px;
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-primary);
   background-color: #ffffff;
@@ -224,46 +221,47 @@ h3 {
   font-weight: 600;
 }
 
-/* BOTTOM BLUR SCROLL INDICATOR */
+/* SUBTLE BOTTOM BLUR OVERLAY OVER PEEKING SECTION */
 .scroll-peek-overlay {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 76px;
+  height: 62px;
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.78) 55%,
-    rgba(255, 255, 255, 0.96) 100%
+    rgba(255, 255, 255, 0.72) 55%,
+    rgba(255, 255, 255, 0.95) 100%
   );
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   z-index: 25;
   pointer-events: none;
   opacity: 1;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 
 .scroll-peek-overlay.hidden {
   opacity: 0;
+  visibility: hidden;
 }
 
 .scroll-peek-pill {
   pointer-events: auto;
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--accent-orange);
   background-color: #ffffff;
   border: 1px solid var(--border-light);
-  padding: 5px 14px;
+  padding: 4px 13px;
   border-radius: 999px;
-  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.1);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.12);
 }
 
 .scroll-peek-pill:hover {
@@ -274,18 +272,18 @@ h3 {
 .carousel-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .carousel-controls button {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: 6px;
   font-family: inherit;
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -298,17 +296,11 @@ h3 {
 }
 
 .carousel-controls span {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   font-weight: 600;
   color: var(--text-secondary);
-  min-width: 52px;
+  min-width: 50px;
   text-align: center;
-}
-
-.carousel-hint {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-left: auto;
 }
 
 .carousel-track {
@@ -317,11 +309,11 @@ h3 {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
 }
 
 .carousel-track::-webkit-scrollbar {
-  height: 6px;
+  height: 5px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb {
@@ -336,7 +328,7 @@ h3 {
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--accent-orange);
   border-radius: 8px;
-  padding: 20px;
+  padding: 18px 20px;
   background-color: #ffffff;
 }
 
@@ -348,23 +340,23 @@ h3 {
 }
 
 .card-tag {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--accent-red);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .card-meta {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .highlight-card p:last-child,
 .timeline-card p:last-child {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: #334155;
 }
 
@@ -372,7 +364,7 @@ h3 {
 .hands-on-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 @media (min-width: 768px) {
@@ -384,7 +376,7 @@ h3 {
 .curiosities-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 @media (min-width: 768px) {
@@ -397,7 +389,7 @@ h3 {
 .curiosity-card {
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  padding: 18px;
+  padding: 16px 18px;
   background-color: #ffffff;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -410,26 +402,26 @@ h3 {
 
 .hands-on-card p,
 .curiosity-card p {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .hands-on-card ul {
   padding-left: 16px;
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--text-secondary);
 }
 
 .hands-on-card li {
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
-/* FOOTER (WARM DARK CONTRAST) */
+/* COMPACT FOOTER (WARM DARK CONTRAST) */
 footer#contact {
   background-color: var(--footer-bg);
   color: #fafaf9;
-  padding: 52px 20px 40px;
+  padding: 32px 20px 24px;
 }
 
 footer#contact > * {
@@ -440,21 +432,22 @@ footer#contact > * {
 
 footer#contact h2 {
   color: #ffffff;
-  margin-bottom: 8px;
+  font-size: 1.25rem;
+  margin-bottom: 6px;
 }
 
 footer#contact > p:first-of-type {
   color: #d6d3d1;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   max-width: 640px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .contact-actions a,
@@ -462,14 +455,14 @@ footer#contact > p:first-of-type {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 16px;
+  padding: 7px 14px;
   border: 1px solid #44403c;
   border-radius: 6px;
   color: #ffffff;
   background-color: transparent;
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -493,36 +486,38 @@ footer#contact > p:first-of-type {
 }
 
 footer#contact > p:last-child {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: #a8a29e;
   border-top: 1px solid #292524;
-  padding-top: 18px;
+  padding-top: 14px;
 }
 
 /* BACK TO TOP FLOATING BUTTON */
 #back-to-top {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 18px;
+  bottom: 18px;
   background-color: #ffffff;
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(8px);
+  transform: translateY(6px);
   transition: all 0.25s ease;
   z-index: 25;
 }
 
 #back-to-top.visible {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
 }
@@ -557,24 +552,19 @@ footer#contact > p:last-child {
 
   section,
   section#hero {
-    min-height: auto;
-    padding: 38px 16px;
+    padding: 34px 16px;
   }
 
   h1 {
-    font-size: 1.85rem;
+    font-size: 1.8rem;
   }
 
   h2 {
-    font-size: 1.3rem;
+    font-size: 1.28rem;
   }
 
   #hero h2 {
-    font-size: 1.05rem;
-  }
-
-  .carousel-hint {
-    display: none;
+    font-size: 1.02rem;
   }
 
   .hero-actions,
