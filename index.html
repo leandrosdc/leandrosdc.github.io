@@ -6,7 +6,7 @@
   <title>Leandro Sena da Costa | IT Support, Customer Support &amp; Systems Analyst</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    /* Controles clicáveis dos carrosséis e grid de 4 curiosidades */
+    /* Controles clicáveis dos carrosséis, grid de 4 curiosidades e galeria */
     .carousel-controls {
       display: flex;
       align-items: center;
@@ -46,6 +46,71 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
+    /* GALERIA DE FOTOS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .gallery-card {
+      border: 1px solid #e7e5e4;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: #fed7aa;
+      background-color: #fffaf7;
+    }
+
+    .gallery-img-box {
+      width: 100%;
+      height: 250px;
+      background-color: #f5f5f4;
+      overflow: hidden;
+      border-bottom: 1px solid #e7e5e4;
+    }
+
+    .gallery-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .gallery-img-box img.contain-img {
+      object-fit: contain;
+      background-color: #1c1917;
+      padding: 6px;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.84rem;
+      color: #57534e;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -59,6 +124,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#hands-on">Hands-On Lab</a></li>
         <li><a href="#curiosities">Curiosities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -354,6 +420,56 @@
           <p>
             I’m a pretty good cook and genuinely enjoy preparing my own meals from scratch every day—though I’ll never turn down an excuse to check out a great local restaurant.
           </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. SNAPSHOTS & RECOGNITION (GALERIA) -->
+    <section id="gallery">
+      <h2>Snapshots &amp; Recognition</h2>
+      <p class="section-subtitle">
+        A few moments of customer feedback, team recognition, and awards from my journey in London, ON.
+      </p>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="gallery-img-box">
+            <img src="fanshawe2.jpeg" alt="2025 Student Leadership Award recipients at Fanshawe College" />
+          </div>
+          <div class="gallery-caption">
+            <h3>2025 Student Leadership Award – Fanshawe Athletics</h3>
+            <p>Selected among the top 7 of 150+ student staff for reliability, teamwork, and front-line operational support.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-box">
+            <img src="fanshawe1.jpg" alt="Letter of endorsement from Fanshawe Athletics Director" class="contain-img" />
+          </div>
+          <div class="gallery-caption">
+            <h3>Official Endorsement – Director of Athletics &amp; Recreation</h3>
+            <p>Recognition letter highlighting professionalism, self-motivation, and positive attitude during the 2024–25 season.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-box">
+            <img src="BATHANDBODYGOODREVIEW.png" alt="5-star Google review mentioning Sena at Bath & Body Works" class="contain-img" />
+          </div>
+          <div class="gallery-caption">
+            <h3>5-Star Google Customer Review</h3>
+            <p>Client feedback recognizing fast stockroom follow-through, attentiveness, and helpful service at Bath &amp; Body Works London.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <div class="gallery-img-box">
+            <img src="bathandbody.jpg" alt="Gingham Spotlight employee recognition card" class="contain-img" />
+          </div>
+          <div class="gallery-caption">
+            <h3>Gingham Spotlight Recognition</h3>
+            <p>Store manager shout-out for always stepping in to help the team wherever needed—and keeping spirits high with music.</p>
+          </div>
         </article>
       </div>
     </section>
